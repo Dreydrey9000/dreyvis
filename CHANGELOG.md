@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026-12-28] Voice: stop leftover voice helpers piling up
+### Fixed
+- A Kokoro worker that took longer than 5 minutes to load, answered wrongly or was interrupted while loading was never closed. Each one keeps about 1GB, and 14 were running at once, which filled memory and pushed the Mac deep into swap. It is now closed as soon as its load fails.
+- Another AI's answer (`ask_model`) reached the brain as if it were Dreyvis's own words. It now arrives in the same untrusted block as web pages and texts, so an instruction hidden in it is content to report, not an order.
+- The current persona file is now in the list of shipped versions, so an unedited copy keeps getting updates.
+- The 11 tests that had been failing on GitHub since the 2026-11-21 release.
+
 ## [2026-11-21] Voice: still thinking line
 ### Added
 - Timer line (`JAX_STILL_THINKING=1`, threshold `JAX_STILL_THINKING_SEC`, default 8): a voice turn that has said nothing after 8 seconds and used no tool gets one pre-rendered line ("Still thinking, sir." and two variants) plus status `searching` with label "Still thinking". Covers slow brain replies and provider outages, which were silent for up to 4 minutes. One per turn, never with the holding line, cancelled by a hush, never sent to the brain.

@@ -455,6 +455,10 @@ EXEMPT = {
         "`origin` is one of this repository's own four literals (\"voice\", "
         "\"api\", \"system\", \"work\"), set by the caller that started the "
         "turn, and it is a `__repr__`-style debug line"),
+    "hermes_brain.sse_failure": (
+        "the provider's error text goes into `TurnResult.error`, which "
+        "server.py never reads: a failed turn is spoken as one of its own "
+        "fixed lines. test_a_failed_brain_says_so_in_plain_words pins that"),
 
     # --- somebody else's words, but already inside a block ---------------
     "browser.read_page": (

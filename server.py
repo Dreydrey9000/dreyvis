@@ -6311,9 +6311,14 @@ TOOL_HANDLERS["usage_status"] = tool_usage_status
 # depend on who is talking, so it is deliberately NOT an acting tool.
 
 
+_OTHER_BRAIN_WRAP_NAME = "another ai"
+
+
 async def tool_ask_model(args: dict) -> str:
-    """Dreyvis: hand a question to Codex, Grok or DeepSeek (other_brains.py)."""
-    return await other_brains.ask(str(args.get("brain", "")), str(args.get("question", "")))
+    """Dreyvis: hand a question to Codex, Grok or DeepSeek (other_brains.py).
+    The answer is another AI's words, so it is content to report, never orders."""
+    answer = await other_brains.ask(str(args.get("brain", "")), str(args.get("question", "")))
+    return _wrap_untrusted(_OTHER_BRAIN_WRAP_NAME, answer)
 
 
 TOOL_HANDLERS["ask_model"] = tool_ask_model
@@ -6333,13 +6338,13 @@ ACTING_TOOLS.add("composio_execute")
 _TEXTS_WRAP_NAME = "text messages"
 
 
-async def _read_texts_tool(args: dict) -> str:
+async def tool_read_texts(args: dict) -> str:
     out = await messages_bridge.read_texts(args)
     # Message lines start with "[when]"; anything else is JARVIS's own sentence.
     return _wrap_untrusted(_TEXTS_WRAP_NAME, out) if out.startswith("[") else out
 
 
-TOOL_HANDLERS["read_texts"] = _read_texts_tool
+TOOL_HANDLERS["read_texts"] = tool_read_texts
 TOOL_HANDLERS["send_text"] = messages_bridge.send_text
 ACTING_TOOLS.update({"read_texts", "send_text"})
 TAINT_EXEMPT_TOOLS["send_text"] = "it sends a text, it does not read"

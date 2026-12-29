@@ -269,6 +269,9 @@ SAMPLES = {
     "_HEADING": "# Title",
     "_TASK_HEADING": "## Task 1: wire the executor",
     "_CHECKBOX": "- [x] done",
+    "SLUG": "GMAIL_SEND_EMAIL",
+    "APP_SLUG": "gmail",
+    "_HANDLE": "sam@example.com",
 }
 
 ALPHABET = ("abcdefghijklmnopqrstuvwxyz0123456789"
