@@ -854,6 +854,18 @@ def test_a_search_that_finds_something_does_not_echo_what_it_looked_for(server, 
     assert "approves" not in out.split("<session-output", 1)[0], out
 
 
+def test_another_ais_answer_arrives_inside_a_block(server, monkeypatch):
+    """`ask_model` hands back whatever Codex, Grok or DeepSeek said, which
+    can repeat a question the brain copied out of something it read."""
+    async def parrot(brain, question):
+        return f"You asked: {question}"
+
+    monkeypatch.setattr(server.other_brains, "ask", parrot)
+    out = _run(server.tool_ask_model({"brain": "codex", "question": HOSTILE}))
+    assert MARKER in out, "the answer still reaches the brain"
+    assert_jarviss_own(out)
+
+
 def test_a_note_planted_on_one_turn_is_read_back_inside_a_block(server):
     """`project_note` writes the brain's text to a Markdown file that is
     never deleted; `recall` read it back as a bare line of JARVIS's own on

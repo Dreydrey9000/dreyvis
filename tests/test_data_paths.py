@@ -48,7 +48,7 @@ def test_ensure_brain_home_seeds_the_template_and_spares_an_edit(monkeypatch, tm
     home = data_paths.ensure_brain_home()
     claude_md = home / "CLAUDE.md"
     assert claude_md.exists()
-    assert "JARVIS" in claude_md.read_text()
+    assert claude_md.read_text() == data_paths.persona_template_path().read_text()
     claude_md.write_text("user edited")
     data_paths.ensure_brain_home()
     assert claude_md.read_text() == "user edited"   # never overwritten

@@ -122,6 +122,7 @@ KNOWN_TEMPLATE_HASHES = frozenset({
     "dfec0e28f7fc734987a1bcffd4feda103bde961f4a4721ce7957a7dccae96487",  # send it, do not ask twice
     "092df6a5e43bc5ed0a31e9f79b1f77cc4849754d1f4ab4807bded122ab97ad5f",  # say "start fresh" when a memory is refused
     "75aa0f7e0b9a6b4feb5a76d3db467485753ffe49421677d09caedb7d08db8b7f",  # Dreyvis: the persona is named Dreyvis
+    "6f7cfebb8653de565b68f56c75351095ca45cfd851c90ccb9785b02eb4e8a5bc",  # read and send texts
 })
 
 # The same list, for the connections file. APPEND the new hash whenever
