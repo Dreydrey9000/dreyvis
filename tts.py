@@ -7,6 +7,7 @@ returned whole because the browser decodes one complete MP3 per chunk.
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import json
 import logging
 import os
@@ -60,9 +61,14 @@ async def _start_kokoro() -> asyncio.subprocess.Process:
              "KOKORO_VOICE": KOKORO_VOICE},
     )
     t0 = time.monotonic()
-    (marker,) = struct.unpack(">I", await asyncio.wait_for(p.stdout.readexactly(4), LOAD_TIMEOUT))
-    if marker != READY:
-        raise OSError(f"kokoro worker sent {marker} instead of ready")
+    try:
+        (marker,) = struct.unpack(">I", await asyncio.wait_for(p.stdout.readexactly(4), LOAD_TIMEOUT))
+        if marker != READY:
+            raise OSError(f"kokoro worker sent {marker} instead of ready")
+    except BaseException:            # cancelled counts too: nobody else has a handle on it yet
+        with contextlib.suppress(ProcessLookupError):
+            p.kill()                 # about 1GB each; 14 had piled up on 2026-12-28
+        raise
     log.info(f"Kokoro voice loaded in {time.monotonic() - t0:.1f}s")
     return p
 
